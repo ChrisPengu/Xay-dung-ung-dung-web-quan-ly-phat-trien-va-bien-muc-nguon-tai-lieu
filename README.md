@@ -88,7 +88,7 @@ Khi terminal hiện `Started DocuCatalogApplication`, mở <http://localhost:808
 
 ## Tài khoản mẫu
 
-Khi `APP_SEED_DATA=true`, ứng dụng tạo dữ liệu mẫu nếu cơ sở dữ liệu chưa có tài khoản tương ứng.
+Các tài khoản sau chỉ có trong profile `demo` với dữ liệu H2 cục bộ.
 
 | Tên đăng nhập | Mật khẩu | Vai trò |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ Khi `APP_SEED_DATA=true`, ứng dụng tạo dữ liệu mẫu nếu cơ sở d�
 | `cataloger` | `catalog123` | Nhân viên biên mục |
 | `acquisition` | `acq123` | Nhân viên bổ sung |
 
-Các mật khẩu này chỉ dành cho học tập và trình diễn. Khi dùng với dữ liệu thật, hãy đổi mật khẩu quản trị, xử lý các tài khoản mẫu và đặt `APP_SEED_DATA=false`.
+Với MySQL, đặt `APP_ADMIN_PASSWORD` trong `.env.local` trước lần chạy đầu trên cơ sở dữ liệu trống. Ứng dụng tạo tài khoản `admin` với mật khẩu này khi bật `APP_SEED_DATA`. Cơ sở dữ liệu đã có tài khoản được giữ nguyên. Nếu từng dùng tài khoản mẫu trên MySQL, hãy thay mật khẩu cũ trước khi triển khai.
 
 ## Kết nối MySQL
 
@@ -153,9 +153,10 @@ Nội dung mẫu:
 ```properties
 DB_URL=jdbc:mysql://localhost:3306/docucatalog?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh
 DB_USERNAME=docucatalog
-DB_PASSWORD=hay-thay-bang-mat-khau-manh
+DB_PASSWORD=
 SERVER_PORT=8080
 APP_SEED_DATA=true
+APP_ADMIN_PASSWORD=
 AVATAR_STORAGE_DIR=./data/uploads/avatars
 ```
 
@@ -168,6 +169,7 @@ AVATAR_STORAGE_DIR=./data/uploads/avatars
 | `DB_PASSWORD` | Mật khẩu của tài khoản ứng dụng | Bắt buộc |
 | `SERVER_PORT` | Cổng HTTP | `8080` |
 | `APP_SEED_DATA` | Có nạp dữ liệu mẫu hay không | `true` khi học tập, `false` khi triển khai thật |
+| `APP_ADMIN_PASSWORD` | Mật khẩu quản trị khởi tạo trên MySQL mới | Ít nhất 12 ký tự |
 | `AVATAR_STORAGE_DIR` | Thư mục lưu ảnh đại diện | `./data/uploads/avatars` |
 
 Khi triển khai lâu dài, nên dùng đường dẫn tuyệt đối cho `AVATAR_STORAGE_DIR` và cấp quyền đọc/ghi thư mục đó cho tài khoản chạy ứng dụng.
@@ -308,12 +310,6 @@ Dự án có sẵn metadata Eclipse/m2e, Java 21, UTF-8 và hai shared launch co
    - `DocuCatalog - MySQL` để dùng MySQL và `.env.local`.
    - `DocuCatalog - Demo` để dùng H2 tạm thời.
 8. Chạy và mở <http://localhost:8080>.
-
-Trên máy phát triển hiện tại, Spring Tools for Eclipse được cài tại:
-
-```text
-C:\Users\MSI\Applications\sts-5.4.0.RELEASE\SpringToolsForEclipse.exe
-```
 
 Dự án dùng Lombok. Nếu Eclipse báo lỗi ở getter, setter hoặc constructor trong khi Maven vẫn build được, hãy cài Lombok cho đúng bản Eclipse/STS đang dùng rồi khởi động lại IDE.
 

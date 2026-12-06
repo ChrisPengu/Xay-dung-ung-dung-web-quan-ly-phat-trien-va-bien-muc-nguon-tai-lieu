@@ -4,7 +4,13 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$mysql = 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe'
+$mysql = $env:MYSQL_CLIENT_PATH
+if (-not $mysql) {
+    $mysql = (Get-Command mysql.exe -ErrorAction SilentlyContinue).Source
+}
+if (-not $mysql) {
+    $mysql = Join-Path $env:ProgramFiles 'MySQL\MySQL Server 8.4\bin\mysql.exe'
+}
 $credentialFile = Join-Path $env:LOCALAPPDATA 'DocuCatalog\mysql-root.credential.xml'
 
 if (-not (Test-Path -LiteralPath $mysql)) {

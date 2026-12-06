@@ -18,4 +18,8 @@ spring:
 
 app:
   seed-data: true
+  demo-accounts: true
   avatar-storage-dir: ./target/demo-uploads/avatars
+
+server:
+  address: 127.0.0.1

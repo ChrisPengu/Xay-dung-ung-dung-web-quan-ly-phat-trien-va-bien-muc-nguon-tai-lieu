@@ -3,6 +3,7 @@ package vn.edu.docucatalog.config;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +28,12 @@ public class DataInitializer implements CommandLineRunner {
     private final ResourceCopyRepository copyRepository;
     private final AcquisitionRequestRepository acquisitionRepository;
     private final PasswordEncoder passwordEncoder;
+
+    @Value("${app.demo-accounts:false}")
+    private boolean demoAccounts;
+
+    @Value("${app.admin-password:}")
+    private String adminPassword;
 
     @Override
     @Transactional
@@ -101,6 +108,13 @@ public class DataInitializer implements CommandLineRunner {
 
     private void seedUsers() {
         if (userRepository.count() > 0) return;
+        if (!demoAccounts) {
+            if (adminPassword.length() < 12) {
+                throw new IllegalStateException("Set APP_ADMIN_PASSWORD to at least 12 characters before initialization.");
+            }
+            user("admin", adminPassword, "Quản trị hệ thống", "admin@docucatalog.local", UserRole.ADMIN);
+            return;
+        }
         user("admin", "admin123", "Quản trị hệ thống", "admin@docucatalog.local", UserRole.ADMIN);
         user("cataloger", "catalog123", "Nguyễn Minh Anh", "cataloger@docucatalog.local", UserRole.CATALOGER);
         user("acquisition", "acq123", "Trần Thu Hà", "acquisition@docucatalog.local", UserRole.ACQUISITION);

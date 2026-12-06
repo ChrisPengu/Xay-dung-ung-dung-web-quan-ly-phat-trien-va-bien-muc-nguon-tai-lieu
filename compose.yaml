@@ -6,15 +6,15 @@ services:
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE:-docucatalog}
       MYSQL_USER: ${MYSQL_USER:-docucatalog}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-docucatalog}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-me}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
       TZ: Asia/Ho_Chi_Minh
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     volumes:
       - docucatalog_mysql:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-change-me}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -29,8 +29,9 @@ services:
     environment:
       DB_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-docucatalog}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh
       DB_USERNAME: ${MYSQL_USER:-docucatalog}
-      DB_PASSWORD: ${MYSQL_PASSWORD:-docucatalog}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
       APP_SEED_DATA: ${APP_SEED_DATA:-true}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-}
       TZ: Asia/Ho_Chi_Minh
     ports:
       - "8080:8080"

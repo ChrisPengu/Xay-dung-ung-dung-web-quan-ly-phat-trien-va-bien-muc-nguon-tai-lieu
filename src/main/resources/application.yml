@@ -37,4 +37,5 @@ server:
 
 app:
   seed-data: ${APP_SEED_DATA:true}
+  admin-password: ${APP_ADMIN_PASSWORD:}
   avatar-storage-dir: ${AVATAR_STORAGE_DIR:./data/uploads/avatars}

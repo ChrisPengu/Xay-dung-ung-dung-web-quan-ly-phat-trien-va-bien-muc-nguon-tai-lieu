@@ -23,12 +23,12 @@ import java.util.List;
 public class AuthController {
     private final UserAccountService userAccountService;
 
-    @Value("${app.seed-data:false}")
-    private boolean seedDataEnabled;
+    @Value("${app.demo-accounts:false}")
+    private boolean demoAccounts;
 
     @GetMapping("/login")
     public String login(Authentication authentication, Model model) {
-        model.addAttribute("showDemoAccounts", seedDataEnabled);
+        model.addAttribute("showDemoAccounts", demoAccounts);
         return authentication != null && authentication.isAuthenticated() ? "redirect:/dashboard" : "auth/login";
     }
 
